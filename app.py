@@ -192,12 +192,13 @@ def delete_appointment(appointment_id):
     conn.close()
     return redirect(url_for("appointments"))
 
-
 if __name__ == "__main__":
     if not os.path.exists(DB_NAME):
         init_db()
     else:
-        # Ensure tables exist even if DB file already there
-        init_db()
+        init_db()  # Ensure tables exist
 
-    app.run(debug=True)
+    import os
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
+
